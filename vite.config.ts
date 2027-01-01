@@ -1,4 +1,5 @@
 import { defineConfig, type Plugin } from 'vite'
+import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -49,5 +50,15 @@ function contentSecurityPolicy(): Plugin {
 // buildu nastavíme base. Ve vývoji (dev server) zůstává kořen '/'.
 export default defineConfig(({ command }) => ({
   base: command === 'build' ? '/mamnato/' : '/',
+  build: {
+    rolldownOptions: {
+      input: [
+        'index.html',
+        'jak-drahy-byt-si-mohu-dovolit/index.html',
+        'kolik-nasporit-na-hypoteku/index.html',
+        'financni-rezerva/index.html',
+      ].map(path => resolve(import.meta.dirname, path)),
+    },
+  },
   plugins: [react(), tailwindcss(), contentSecurityPolicy()],
 }))

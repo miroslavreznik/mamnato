@@ -228,7 +228,7 @@ export function nextStep(state: WizardState, allocations: GoalAllocations): Next
     return {
       key: 'retirement',
       action: monthly > 0
-        ? 'Založte si důchodové spoření a nastavte si trvalý příkaz.'
+        ? 'Vyzkoušejte v plánu pravidelné odkládání na stáří.'
         : 'Na důchod zatím nezbývá nic. Vraťte se k tomu, až se uvolní peníze.',
       why: `${retirement.headline} Navržená částka je první krok, dosažení požadované renty si ověřte v sekci Důchod.`
         + (leaveLimits(state, allocations)
@@ -256,8 +256,7 @@ export function nextStep(state: WizardState, allocations: GoalAllocations): Next
       ? 'Rozhodněte, kam půjde volná rezerva.'
       : 'Plán drží. Držte se ho a jednou za rok si ho projděte znovu.',
     why: free > 0
-      ? 'Plán vychází a rezervu máte. Peníze, které jen leží na běžném účtu, '
-        + 'ztrácejí inflací; ať už půjdou na cíle, nebo do investic, měly by někde pracovat.'
+      ? 'Plán vychází a rezervu máte. Zkuste porovnat, jak se změní termíny cílů, když mezi ně volné peníze rozdělíte.'
         + (leaveLimits(state, allocations)
           ? ' Částka je podle nejhoršího měsíce rodičovské, aby se dala udržet i tehdy; po jejím skončení jí bude výrazně víc.'
           : '')

@@ -57,8 +57,10 @@ test('cílová renta se zadává v průvodci a přenese do plánu důchodu', asy
 
   await page.locator('#tab-cile').click()
   expect(digits(await num(page, 'Požadovaná měsíční renta z vlastních úspor').inputValue())).toBe(42000)
-  await expect(page.getByText(/Orientační závěr pro váš plán/)).toBeVisible()
-  await expect(page.getByText(/Kde spořit: DPS, DIP, nebo vlastní ETF/)).toBeVisible()
+  await expect(page.getByText(/Model státní podpory/)).toBeVisible()
+  await expect(page.getByText(/Jak se liší DPS, DIP a vlastní ETF účet/)).toBeVisible()
+  await expect(page.getByText(/Nárok na podporu, daňový základ/)).toBeVisible()
+  await expect(page.getByText(/Pro váš scénář:|zbytek do levného DIP/)).toHaveCount(0)
 })
 
 test('důchod ani vlastní cíl nemohou přidělit stejné peníze podruhé', async ({ page }) => {

@@ -90,7 +90,7 @@ export default function Step4Savings() {
           {idleCashWarning && (
             <p className="mt-3 text-xs text-caution">
               Více než polovina úspor leží na běžném účtu ({current.toLocaleString('cs-CZ')} Kč), kde je inflace postupně znehodnocuje.
-              Zvažte přesun částky, kterou nepotřebujete okamžitě, na spořicí účet nebo do investic.
+              Zkontrolujte, kolik budete potřebovat hned a kdy budete čerpat zbytek.
             </p>
           )}
         </div>

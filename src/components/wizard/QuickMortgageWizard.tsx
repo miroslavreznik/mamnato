@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { DEFAULTS_DATE } from '../../engine/defaults';
 import { monthlyDisposable, totalMonthlyIncome } from '../../engine/cashflow';
 import { czk, czkMonthly, formatYears, percentCompact } from '../../engine/format';
 import { fixationYears, liquidSavings, loanTermYears, mortgageRate } from '../../engine/mortgage';
@@ -181,7 +182,7 @@ export default function QuickMortgageWizard({ flow, initialState: state, onState
               <MonthlySurplusField state={state} onChange={setPurchaseSetting} />
             )}
             <p className="rounded-lg bg-sunken px-4 py-3 text-sm leading-relaxed text-ink-body">
-              Počítáme se splatností {formatYears(loanTermYears(state))}, fixací na {formatYears(fixationYears(state))} a sazbou {percentCompact(mortgageRate(state))} ročně{state.property.mortgageRate === undefined ? ' (odhad)' : ''}.
+              Počítáme se splatností {formatYears(loanTermYears(state))}, fixací na {formatYears(fixationYears(state))} a sazbou {percentCompact(mortgageRate(state))} ročně{state.property.mortgageRate === undefined ? ` (modelový odhad z ${DEFAULTS_DATE})` : ''}.
             </p>
             <Disclosure className="mt-2" summary="Upravit hypotéku, náklady a rezervu">
               <MortgageTermsFields state={state} onChange={setProperty} />

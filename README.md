@@ -2,7 +2,7 @@
 
 **Orientační finanční přehled pro jednotlivce, páry i rodiny v Česku.** Pomáhá pochopit vlastní rozpočet a rozhodnout se, jestli si můžete dovolit vlastní bydlení a jak reálné jsou vaše finanční cíle (důchod, dítě, vlastní cíle).
 
-Celá aplikace běží v prohlížeči, **žádný backend, žádné přihlášení, žádná data neopouštějí váš počítač.** Zadané hodnoty se ukládají jen do `localStorage` vašeho prohlížeče.
+Výpočty probíhají **v prohlížeči bez účtu a bez aplikačního serveru**. Plán se ukládá do `localStorage`. Při sdílení se zadané hodnoty stanou součástí odkazu. Každý, kdo odkaz získá, je může přečíst.
 
 🔗 **Živá ukázka:** https://miroslavreznik.github.io/mamnato/
 
@@ -78,7 +78,7 @@ Samostatné pískoviště: každý cíl má **přepínač** (včetně „nekupov
 
 ### Napříč aplikací
 - 🌗 **Tmavý / světlý režim**
-- 🔗 **Sdílet přehled odkazem**, celý scénář se zakóduje do adresy (nic na server). Před zkopírováním appka vypíše, co v odkazu bude, protože odkaz nejde zneplatnit; příjemci se cizí scénář nikdy neuloží sám, dokud se nerozhodne
+- 🔗 **Sdílet přehled odkazem**, celý scénář se zakóduje do adresy (nic na server). Před zkopírováním appka vypíše, co v odkazu bude, protože odkaz nejde zneplatnit; pokud má příjemce vlastní uložený plán, k přepsání musí dát souhlas
 - 🖨️ **Vytisknout / uložit do PDF**, přehled bez aplikačního rámu, s hlavičkou a datem
 - 💾 **Automatické ukládání** do prohlížeče (lze se vrátit a pokračovat)
 - 📱 Responzivní design pro mobil i desktop
@@ -103,11 +103,11 @@ Průvodce (React UI)  →  Výpočetní jádro (čisté funkce)  →  Výsledky 
 
 ## Metodika a zdroje
 
-Předvyplněné hodnoty vychází z veřejných dat **ČSÚ** a **ČNB** (datum platnosti v `src/engine/defaults.ts`, aktuálně `2026-07`). Uživatel může vše přepsat.
+Předvyplněné hodnoty kombinují veřejné údaje a modelové odhady. Datum revize je v `src/engine/defaults.ts`. Sazby se automaticky neaktualizují. Pro výpočet lze zadat sazbu z vlastní nabídky.
 
 **Regulace ČNB (úvěrové ukazatele).** Pro vlastní bydlení model pracuje s **LTV**, poměrem výše úvěru k hodnotě zástavy. Pokud bankovní odhad neznáte, model použije kupní cenu.
 - Standardně **80 %** hodnoty zástavy. Při splnění podmínek pro žadatele mladší 36 let **90 %**. Vlastní vklad závisí také na rozdílu kupní ceny a bankovního odhadu.
-- Horní limity **DSTI** (od 7/2023) a **DTI** (od 1/2024) ČNB závazně nevyžaduje. Aplikace je proto ukazuje jako **orientační bankovní vodítko** (banky je i tak běžně posuzují, typicky DSTI ~45 %, DTI ~8,5×), ne jako závazný limit.
+- Horní limity **DSTI** (od 7/2023) a **DTI** (od 1/2024) ČNB závazně nevyžaduje. Hodnoty DSTI 40 % a DTI 8 v modelu slouží jako hranice zvýšené obezřetnosti. [Aktuální pravidla ČNB](https://www.cnb.cz/cs/financni-stabilita/makroobezretnostni-politika/stanoveni-horni-hranice-uverovych-ukazatelu/).
 
 **Další výpočty:**
 - **Hypotéka**, standardní anuitní splátka.
@@ -123,12 +123,10 @@ Předvyplněné hodnoty vychází z veřejných dat **ČSÚ** a **ČNB** (datum 
 
 ## Ochrana dat
 
-- **Bez backendu a bez účtu.** Nic se nikam neodesílá.
-- Všechny zadané údaje zůstávají v `localStorage` daného prohlížeče a zařízení.
-- Odkaz na živou ukázku je veřejný, ale data, která do ní kdokoli zadá, zůstávají jen v jeho prohlížeči, nejsou nikde sdílená ani viditelná ostatním.
-- Tlačítko **„Začít znovu"** data z prohlížeče smaže.
-- **Produkční build to vynucuje technicky.** Do hlavičky se vkládá CSP s `connect-src 'none'`, `script-src 'self'` a `font-src 'self'`, takže stránka nemá kam data odeslat, i kdyby chtěla. Žádné CDN, externí fonty ani analytika.
-- **Sdílený odkaz** nese data zakódovaná v adrese, ne na serveru. Než se zkopíruje, appka vypíše, co v něm bude. Komu se přehled otevře z cizího odkazu a má vlastní uložená data, tomu se cizí scénář neuloží sám: zápis zůstane zamčený, dokud se nerozhodne.
+- Aplikace neposílá zadaná finanční data na server. Hostitel webu při načtení stránek zpracovává běžné HTTP požadavky.
+- Plán může otevřít každý, kdo používá stejný profil prohlížeče. Volba začít znovu smaže místní plán. Stažené soubory a existující odkazy tím nezaniknou.
+- Produkční stránky používají CSP s `connect-src 'none'`, `script-src 'self'` a `font-src 'self'`. Nepoužívají externí fonty ani analytiku.
+- **Sdílený odkaz** obsahuje celý scénář za znakem `#`. Obsah je zakódovaný, čitelný pro příjemce a nelze ho odvolat. Pokud má příjemce vlastní plán, aplikace se před jeho nahrazením zeptá. Bez uloženého plánu převezme otevřený scénář rovnou.
 
 ---
 
@@ -230,6 +228,16 @@ npm run test
 ---
 
 ## Nasazení
+
+### Příklady a vyhledávání
+
+Vite sestavuje úvodní stránku a tři statické příklady. Texty i odkazy jsou v HTML dostupné bez JavaScriptu. Parametr `start` vybírá průvodce pouze při prázdném úložišti. Uložený plán i sdílený odkaz mají přednost.
+
+Při přidání příkladu aktualizujte vstupy ve `vite.config.ts`, odkazy v úvodu, související stránky, `public/sitemap.xml` a testy v `e2e/guides.e2e.ts`. Při změně domény změňte i kanonické adresy, náhledy pro sdílení a cestu `base`.
+
+Po nasazení lze v ověřené službě Google Search Console odeslat [mapu webu](https://miroslavreznik.github.io/mamnato/sitemap.xml). V přehledu výkonu lze sledovat dotazy a prokliky na každou stránku bez měření údajů z průvodce. [Dokumentace Googlu](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+
+### GitHub Pages
 
 Projekt se **automaticky nasazuje na GitHub Pages** při každém pushi do větve `main` (workflow `.github/workflows/deploy.yml`). Nasazení nejprve volá společné CI pro tentýž commit: lint, typecheck, unit testy, build a Playwright v Chromiu i WebKitu. Až po úspěchu všech kontrol vytvoří produkční build a publikuje jej. Ruční spuštění je povoleno jen z `main`.
 

@@ -99,7 +99,7 @@ export function buildAssumptions(state: WizardState): Assumption[] {
       source: isRateOverridden(state) ? 'user' : 'estimate',
       note: isRateOverridden(state)
         ? 'Zadali jste ji ručně, takže se podle fixace nemění.'
-        : `Odvozeno z délky fixace. Základ je průměrná sazba nových hypoték dle ČBA (${DEFAULTS_DATE}) pro pětiletou fixaci.`,
+        : `Modelový odhad podle fixace. Výchozí sazbu jsme nastavili při revizi ${DEFAULTS_DATE}. Pro přesnější výpočet zadejte sazbu z nabídky banky.`,
     });
 
     rows.push({ label: 'Délka splácení', value: formatYears(loanTermYears(state)), source: 'user' });
