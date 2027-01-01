@@ -72,6 +72,24 @@ export default function WelcomeScreen({ onStart, onResume, hasSavedData = !!load
         nasdílíte, každý s odkazem uvidí zadané údaje.
       </p>
 
+      <section aria-labelledby="porovnani-title" className="mt-7 rounded-2xl border border-line bg-tint-brand p-5">
+        <h2 id="porovnani-title" className="font-semibold text-ink">Rozhodujete se mezi dvěma byty nebo nájmem?</h2>
+        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-ink-body">
+          Hledáme 10 domácností pro krátký test s fiktivními částkami. Zabere asi dvě minuty teď a dvě za týden.
+          Na samostatném webu můžete dobrovolně odeslat odpovědi. Váš plán ani částky se tam nepřenesou.
+        </p>
+        <a
+          className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-brand underline underline-offset-4"
+          href="https://mamnato-vyber-bydleni.miroslavreznik.chatgpt.site/"
+          target="_blank"
+          rel="noopener noreferrer"
+          referrerPolicy="no-referrer"
+        >
+          Podívat se na test porovnání bydlení
+          <span className="sr-only"> (otevře se na nové kartě)</span>
+        </a>
+      </section>
+
       <nav aria-label="Příklady výpočtů" className="mt-9 border-t border-line pt-5">
         <h2 className="text-sm font-semibold text-ink">Nejdřív se podívat na příklad</h2>
         <div className="flex flex-wrap gap-x-6 text-sm font-medium text-brand">
