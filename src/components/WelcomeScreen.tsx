@@ -68,8 +68,18 @@ export default function WelcomeScreen({ onStart, onResume, hasSavedData = !!load
       </div>
 
       <p className="mt-7 max-w-lg text-sm leading-relaxed text-ink-muted">
-        Zdarma a bez registrace. Údaje zůstávají v prohlížeči. Výsledek je orientační model pro domácnost.
+        Zdarma a bez registrace. Výpočty běží ve vašem prohlížeči. Pokud přehled
+        nasdílíte, každý s odkazem uvidí zadané údaje.
       </p>
+
+      <nav aria-label="Příklady výpočtů" className="mt-9 border-t border-line pt-5">
+        <h2 className="text-sm font-semibold text-ink">Nejdřív se podívat na příklad</h2>
+        <div className="flex flex-wrap gap-x-6 text-sm font-medium text-brand">
+          <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="./jak-drahy-byt-si-mohu-dovolit/">Jak drahý byt hledat</a>
+          <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="./kolik-nasporit-na-hypoteku/">Kolik naspořit na hypotéku</a>
+          <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="./financni-rezerva/">Jak velkou rezervu držet</a>
+        </div>
+      </nav>
     </div>
   );
 }

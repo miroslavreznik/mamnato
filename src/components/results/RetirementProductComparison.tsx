@@ -1,26 +1,26 @@
-import { czkPerMonth } from '../../engine/format';
+import { czkMonthly } from '../../engine/format';
 
 const products = [
   {
     name: 'Doplňkové penzijní spoření (DPS)',
     stateSupport: '20 % z vlastního vkladu 500 až 1 699 Kč; maximum 340 Kč měsíčně od vkladu 1 700 Kč. Přispívat může i zaměstnavatel.',
-    tax: 'Do společného limitu 48 000 Kč ročně se počítá část vlastního vkladu nad 1 700 Kč měsíčně.',
+    tax: 'Bez přiznaného starobního důchodu se do společného limitu 48 000 Kč ročně počítá část vkladu nad 1 700 Kč měsíčně.',
     access: 'Peníze jsou určené na stáří; předčasný výběr obvykle znamená ztrátu části podpory.',
-    role: 'První vrstva kvůli státnímu příspěvku a jednoduché správě.',
+    role: 'Výsledek závisí na strategii účastnického fondu, vývoji trhu a poplatcích.',
   },
   {
     name: 'DIP',
     stateSupport: 'Bez státního příspěvku. Přispívat může zaměstnavatel; jeho příspěvky na podporované produkty mají společný limit osvobození 50 000 Kč ročně.',
     tax: 'Vlastní vklady lze uplatnit ve společném limitu 48 000 Kč ročně.',
     access: 'Pro zachování podpory nejdříve po 120 měsících a zároveň v 60 letech.',
-    role: 'Dlouhý horizont a možnost držet levné fondy či ETF uvnitř daňově podporovaného režimu.',
+    role: 'Daňový režim pro dlouhodobé investování. Nabídka investic a poplatky se liší.',
   },
   {
     name: 'Vlastní ETF účet',
     stateSupport: 'Bez státního příspěvku a bez zvýhodněného příspěvku zaměstnavatele.',
     tax: 'Bez odpočtu produktu na stáří; platí běžná daňová pravidla pro cenné papíry.',
-    access: 'Peníze nejsou uzamčené do 60 let.',
-    role: 'Flexibilní část dlouhodobého portfolia a plná kontrola nad náklady i složením.',
+    access: 'Prodej není vázaný na dosažení 60 let.',
+    role: 'Hodnota může i výrazně klesnout. Prodej v nevhodnou dobu může znamenat ztrátu.',
   },
 ];
 
@@ -30,45 +30,31 @@ interface Props {
 }
 
 export default function RetirementProductComparison({ monthlyContribution, yearsToRetirement }: Props) {
-  const dps = Math.min(1700, Math.max(0, monthlyContribution));
-  const rest = Math.max(0, monthlyContribution - dps);
-  const longEnoughForDip = yearsToRetirement >= 10;
-
-  let headline = 'Nejdřív vytvořte pravidelnou částku na stáří';
-  let explanation = 'Bez pravidelného vkladu nemá volba produktu velký dopad. Začněte částkou, která se vejde vedle ostatních cílů.';
-
-  if (monthlyContribution > 0 && monthlyContribution < 500) {
-    headline = 'Pro váš scénář: flexibilní ETF nebo navýšit DPS alespoň na 500 Kč';
-    explanation = `Při ${czkPerMonth(monthlyContribution)} ještě DPS nezíská státní příspěvek. Pokud můžete, zvedněte vklad alespoň na 500 Kč; jinak dává větší smysl levné a flexibilní řešení.`;
-  } else if (monthlyContribution >= 500 && monthlyContribution < 1700) {
-    headline = 'Pro váš scénář: začít doplňkovým penzijním spořením';
-    explanation = `Celých ${czkPerMonth(monthlyContribution)} může využít státní příspěvek ve výši 20 % vlastního vkladu. Před sjednáním porovnejte poplatky a dynamickou strategii s vaším horizontem.`;
-  } else if (monthlyContribution === 1700) {
-    headline = 'Pro váš scénář: DPS pro maximální státní příspěvek';
-    explanation = `${czkPerMonth(dps)} do DPS využije maximální státní příspěvek 340 Kč měsíčně. Porovnejte hlavně poplatky a investiční strategii; s dlouhým horizontem bývá důležitá dostatečně dynamická varianta.`;
-  } else if (monthlyContribution > 1700) {
-    headline = longEnoughForDip
-      ? 'Pro váš scénář: DPS jako základ, zbytek do levného DIP nebo ETF'
-      : 'Pro váš scénář: DPS jako základ, zbytek držet flexibilně';
-    explanation = longEnoughForDip
-      ? `${czkPerMonth(dps)} do DPS využije maximální státní příspěvek. Zbývajících ${czkPerMonth(rest)} dává smysl směřovat do nízkonákladového dlouhodobého portfolia: do DIP, pokud využijete daňový odpočet a přijmete uzamčení, jinak na vlastní ETF účet.`
-      : `${czkPerMonth(dps)} do DPS využije maximální státní příspěvek. Do důchodu zbývá méně než deset let, takže nový DIP nemusí splnit desetiletou podmínku v okamžiku plánovaného odchodu; zbývajících ${czkPerMonth(rest)} proto držte jen v produktu, jehož termín výběru vám vyhovuje.`;
-  }
+  const headline = monthlyContribution < 500
+    ? 'Pod hranicí státního příspěvku u DPS'
+    : monthlyContribution < 1700
+      ? 'Pásmo státního příspěvku 20 % u DPS'
+      : 'Hranice maximálního státního příspěvku u DPS';
 
   return (
     <section className="mb-6" aria-labelledby="retirement-products-title">
       <div className="p-4 sm:p-5 rounded-xl border border-line bg-tint-brand">
-        <p className="text-xs font-semibold uppercase tracking-wider text-brand">Orientační závěr pro váš plán</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-brand">Model státní podpory</p>
         <h3 className="mt-1 text-lg font-semibold text-ink">{headline}</h3>
-        <p className="mt-2 text-sm text-ink-body">{explanation}</p>
+        <p className="mt-2 text-sm text-ink-body">
+          V plánu na stáří počítáte s částkou {czkMonthly(monthlyContribution)}.
+          U DPS vzniká při splnění podmínek nárok na státní příspěvek
+          od vlastního vkladu 500 Kč měsíčně. Od 1 700 Kč už podpora neroste.
+          {yearsToRetirement < 10 && ' Do plánovaného důchodu zbývá méně než deset let. U nového DIP by v té době ještě neuplynula doba potřebná pro zachování daňové podpory.'}
+        </p>
         <p className="mt-2 text-xs text-ink-muted">
-          Příspěvek zaměstnavatele využijte přednostně, pokud ho máte. Appka nezná váš daňový základ,
-          nabídku zaměstnavatele ani poplatky konkrétních produktů, proto nejde o individuální investiční doporučení.
+          Srovnání předpokládá, že vám nebyl přiznán starobní důchod. Nárok na podporu,
+          daňový základ, příspěvky zaměstnavatele a poplatky jednotlivých produktů zde neověřujeme.
         </p>
       </div>
 
       <h3 id="retirement-products-title" className="mt-6 text-base font-semibold text-ink mb-1">
-        Kde spořit: DPS, DIP, nebo vlastní ETF?
+        Jak se liší DPS, DIP a vlastní ETF účet?
       </h3>
       <p className="text-sm text-ink-muted mb-4">
         DPS a DIP určují podporu a podmínky výběru. ETF je investice, kterou lze držet samostatně

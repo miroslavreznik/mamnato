@@ -22,8 +22,8 @@ export default function Disclaimer() {
       <p className="font-semibold text-ink-label mb-1">Upozornění</p>
       <p>
         MámNaTo? je bezplatný informační a vzdělávací nástroj. Výsledky jsou{' '}
-        <strong className="font-semibold">orientační modelové výpočty</strong> vycházející výhradně
-        z údajů, které sami zadáte. <strong className="font-semibold">Nejde o finanční, investiční,
+        <strong className="font-semibold">orientační modelové výpočty</strong> vycházející
+        z vašich údajů a z uvedených odhadů. <strong className="font-semibold">Nejde o finanční, investiční,
         úvěrové ani daňové poradenství</strong> a výpočty nenahrazují konzultaci s odborníkem ani
         posouzení bankou.
       </p>
@@ -69,7 +69,7 @@ export default function Disclaimer() {
             </dt>
             <dd>
               Výchozí hodnoty (úroková sazba, příjmy, ceny nemovitostí, náklady na děti) jsou
-              veřejně dostupné průměry k datu poslední revize{' '}
+              modelové odhady a průměry k datu poslední revize{' '}
               <span className="whitespace-nowrap">{dataDate}</span> a mohou být neaktuální nebo
               nemusí odpovídat vaší situaci. Výpočty nezohledňují všechny poplatky, daně, pojištění,
               inflaci ani individuální podmínky konkrétní banky. Skutečnou úrokovou sazbu, výši
@@ -91,11 +91,12 @@ export default function Disclaimer() {
           <div>
             <dt className="font-semibold text-ink-body">5. Soukromí</dt>
             <dd>
-              Zadané údaje zůstávají ve vašem prohlížeči, neodesílají se na žádný server a
-              provozovatel k nim nemá přístup.{' '}
+              Výpočet probíhá ve vašem prohlížeči. Aplikace zadaná čísla na server neposílá.
+              Na společném zařízení může plán otevřít i další uživatel stejného profilu.{' '}
               <strong className="font-semibold">Pozor u funkce sdílení:</strong> vygenerovaný odkaz
               obsahuje vaše zadané údaje zakódované přímo v adrese. Kdokoli, kdo odkaz získá, uvidí
-              vaše příjmy, výdaje i úspory. Posílejte ho jen lidem, kterým důvěřujete.
+              vaše příjmy, výdaje i úspory. Odkaz nelze zneplatnit smazáním plánu.
+              Sdílejte ho jen s lidmi, kterým důvěřujete.
             </dd>
           </div>
 

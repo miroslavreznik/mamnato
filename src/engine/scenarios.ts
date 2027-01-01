@@ -49,8 +49,8 @@ function buildScenarios(state: WizardState): Record<ScenarioId, Scenario> {
       description:
         'Splátky by tvořily více než 40 % čistého příjmu. Nejde o závazný limit, ale o hranici, nad kterou ČNB doporučuje bankám postupovat zvlášť obezřetně. Každá banka posuzuje bonitu podle vlastních pravidel.',
       tips: [
-        'Zkuste v průvodci snížit cenu nemovitosti. I rozdíl 500 000 Kč může DSTI dostat pod limit.',
-        'Prodloužení doby splácení (např. z 25 na 30 let) sníží měsíční splátku a tím i DSTI.',
+        'Snižte v modelu cenu nemovitosti o 500 000 Kč a porovnejte, jak se změní podíl splátek na příjmu.',
+        'Při stejné sazbě delší splatnost obvykle sníží měsíční splátku, ale zvýší celkovou částku zaplacenou na úrocích.',
         'Pokud plánujete vyšší příjem v blízké budoucnosti (povýšení, návrat z rodičovské), může dávat smysl počkat 1–2 roky.',
       ],
     },
@@ -63,7 +63,7 @@ function buildScenarios(state: WizardState): Record<ScenarioId, Scenario> {
       tips: [
         'Zkuste v průvodci snížit cenu cílové nemovitosti. Menší nebo vzdálenější nemovitost může být rozumným mezikrokem.',
         'Každý měsíc navíc odkládaný stranou zkrátí čekání. Zvyšte měsíční úspory o 2 000–5 000 Kč a sledujte, jak se horizont mění.',
-        'Peníze na bydlení držte podle horizontu na spořicím účtu, termínovaném vkladu nebo v přiměřeně konzervativní investici. DIP je určený na stáří, ne na financování bydlení.',
+        'U úspor na bydlení ověřte, kdy je budete potřebovat, za jakých podmínek je lze vybrat a zda jejich hodnota může klesnout. DIP je určený na stáří, předčasný výběr může mít daňové důsledky.',
       ],
     },
     tight_but_possible: {
@@ -74,8 +74,8 @@ function buildScenarios(state: WizardState): Record<ScenarioId, Scenario> {
         'Rozpočet je napjatý nebo hotovost na koupi ještě chybí. Před koupí si ověřte nabídku banky a nechte si stranou potřebnou rezervu.',
       tips: [
         `Před podpisem smlouvy mějte stranou nouzový fond, ideálně 3–6 měsíců nezbytných výdajů (pro vás to je ${emergencyFund} Kč, už se splátkou místo nájmu). Tuto částku nezapočítávejte do akontace.`,
-        'Zvažte fixaci úrokové sazby na delší období (7–10 let). Ochráníte se před růstem sazeb v době, kdy bude váš rozpočet napnutý.',
-        'Při schvalování hypotéky banky hodnotí i pracovní stabilitu. Smlouva na dobu neurčitou výrazně pomůže.',
+        'V části „Co kdyby“ si zkuste, jak by změna sazby po fixaci ovlivnila rozpočet.',
+        'Pro srovnání můžete přidat dočasný pokles příjmu a sledovat, jak dlouho by vydržela rezerva.',
       ],
     },
     ready_in_1_2_years: {
@@ -85,33 +85,33 @@ function buildScenarios(state: WizardState): Record<ScenarioId, Scenario> {
       description:
         'Vlastní vklad, výdaje při koupi a rezervu byste při odkládání celé volné částky pokryli nejvýše za dva roky. Termín při zvoleném spoření najdete v časové ose.',
       tips: [
-        'Začněte sledovat realitní trh ve vámi preferované lokalitě, třeba na Sreality.cz nebo Bezrealitky.cz. Pochopíte reálné ceny dříve, než budete kupovat.',
-        'Nechte si udělat předschválení hypotéky (nezávazné). Zjistíte, na jakou částku dosáhnete, a při koupi budete mít navrch.',
-        'Zvažte, zda část úspor není výhodné uložit do spořicího účtu nebo krátkodobého termínovaného vkladu místo běžného účtu.',
+        'Zkuste porovnat inzerované ceny s cenami, za které se obdobné byty v lokalitě skutečně prodaly.',
+        'Ověřte, jak by nižší odhad nemovitosti změnil potřebný vklad.',
+        'Zkontrolujte, kolik peněz budete mít k dispozici k datu jednotlivých plateb.',
       ],
     },
     ready_now: {
       id: 'ready_now',
       icon: '\u2705',
-      title: 'Jste finančně připraveni na koupi',
+      title: 'Vklad a rezerva v modelu vycházejí',
       description:
         'Máte dostatek úspor na vklad, výdaje při koupi a rezervu. Splátka je v rozumném poměru k příjmu. Banka provede vlastní posouzení bonity a hodnoty zástavy.',
       tips: [
         'Před podpisem nechte nemovitost zkontrolovat. Právní čistota (výpis z katastru, věcná břemena) a technický stav (vlhkost, elektrika, střecha) mohou výrazně ovlivnit skutečné náklady.',
-        'Porovnejte nabídky alespoň 3 bank nebo využijte hypotečního poradce. Rozdíl 0,3 % na sazbě znamená na 30 letech desítky tisíc korun.',
-        'Nezapomeňte si ponechat rezervu po zaplacení akontace, ideálně 200–300 tisíc Kč na stěhování, drobné opravy a nečekané výdaje.',
+        'Při srovnání nákladů na úvěr záleží kromě sazby i na poplatcích, splatnosti a délce fixace.',
+        'Započítejte náklady na stěhování a opravy zvlášť, aby se nespotřebovala rezerva na nečekané výdaje.',
       ],
     },
     very_comfortable: {
       id: 'very_comfortable',
       icon: '\uD83D\uDE80',
-      title: 'Jste ve velmi silné finanční pozici',
+      title: 'V modelu zbývá rezerva i po koupi',
       description:
-        'Splátka hypotéky by tvořila jen malou část vašeho příjmu a máte dostatek úspor s rezervou. Máte prostor vybírat a vyjednávat.',
+        'Splátka hypotéky by tvořila jen malou část vašeho příjmu a máte dostatek úspor s rezervou. Výsledek závisí na zadaných příjmech, odhadu nemovitosti a sazbě.',
       tips: [
-        'S takovou bonitou si můžete dovolit vyjednávat o sazbě. Banky o dobré klienty soutěží, tak zkuste oslovit více bank najednou nebo použijte makléře.',
-        'Zvažte, zda dává smysl vložit jako akontaci více než 20 %. Každé procento navíc snižuje úrok a měsíční splátku.',
-        'Pokud máte volné prostředky nad rámec akontace, poraďte se o jejich zhodnocení, například ETF indexové fondy nebo dluhopisy mohou pracovat za vás.',
+        'V modelu vychází nízký podíl splátek na příjmu. Skutečné podmínky úvěru stanoví banka.',
+        'Zkuste v modelu změnit výši vlastního vkladu. Větší vklad sníží úvěr, ale také částku, která vám po koupi zůstane.',
+        'Na časové ose si ověřte, zda budou volné peníze potřeba na další cíle.',
       ],
     },
   };
@@ -129,7 +129,7 @@ export function evaluateScenario(state: WizardState): Scenario {
   if (disposable <= 0) return scenarios.cannot_afford_cashflow;
   if (dstiValue > DEFAULTS.dstiCaution) return scenarios.cannot_afford_dsti;
   if (months > 60) return scenarios.no_savings;
-  // Splátka je na hraně limitu ČNB → napjaté bez ohledu na úspory.
+  // Splátka je blízko hranice zvýšené obezřetnosti → napjaté bez ohledu na úspory.
   if (dstiValue > 0.35) return scenarios.tight_but_possible;
   // DSTI je v pohodě; rozhoduje, jak daleko je akontace.
   if (gap > 0 && months <= 24) return scenarios.ready_in_1_2_years;

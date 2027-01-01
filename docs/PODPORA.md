@@ -4,12 +4,7 @@ Návrh dobrovolného příspěvku pro MámNaTo?. Záměrně **bez reklamy a bez 
 appka staví na tom, že data neopouštějí prohlížeč, a reklamní skripty třetích stran
 by tenhle argument zabily (plus cookie lišta podle GDPR).
 
-> ⚠️ **Právní poznámka.** Dokud jde o dobrovolný dar, žádná regulace se neuplatní.
-> Jakmile by se přidal odkaz na konkrétní hypoteční produkt s provizí, hrozí, že se
-> to posoudí jako **zprostředkování spotřebitelského úvěru** podle zákona
-> č. 257/2016 Sb. (oprávnění ČNB, pokuty od 50 000 Kč). Hranice: tipař smí předat
-> kontakt, ale nesmí doporučovat konkrétní produkt. A tahle appka doporučuje.
-> Viz `docs/` poznámky nebo konzultace před jakoukoli provizí.
+> Toto je pracovní návrh. Před spuštěním plateb ověřte daňové, spotřebitelské a další povinnosti podle konkrétního modelu. U úvěrů záleží mimo jiné na účelu a obsahu sdělení a na zapojení do sjednání úvěru. Viz [zákon č. 257/2016 Sb.](https://e-sbirka.gov.cz/sb/2016/257), zejména § 3, § 4 odst. 4 a § 16. Samotné označení služby jako informativní nezaručuje splnění podmínek.
 
 ---
 
@@ -34,7 +29,7 @@ v průvodci, protože to působí jako paywall.
 > ### Pomohlo vám to?
 >
 > MámNaTo? je koníčkový projekt, který dělám po večerech. Je zdarma, bez reklam
-> a bez sledování. Vaše čísla nikdy neopustí váš prohlížeč a nikam se neposílají.
+> a bez sledování. Výpočty běží u vás v prohlížeči. Pokud přehled sdílíte, jeho údaje jsou v odkazu.
 >
 > Zatím je za tím **{POCET_HODIN}+ hodin práce**, {POCET_TESTU} automatických testů
 > a spousta hrabání se v pravidlech ČNB, aby čísla odpovídala české realitě.

@@ -17,10 +17,24 @@ type Flow = 'full' | NonNullable<WizardState['mortgageFlow']>;
 
 const resultStep = (state: WizardState) => state.mortgageFlow ? 4 : 8;
 
-function App() {
-  // Sdílený přehled z odkazu (viz main.tsx) → rovnou výsledky.
-  const [view, setView] = useState<View>(() => (loadedFromShare() ? 'results' : 'welcome'));
-  const [state, setState] = useState(() => sharedStateToShow() ?? loadState());
+function initialPlan(start: string | null): { view: View; state: WizardState | null } {
+  // Pouhý příchod z článku nesmí nahradit uložený ani sdílený plán.
+  if (loadedFromShare()) return { view: 'results', state: sharedStateToShow() };
+  const saved = loadState();
+  if (saved) return { view: 'welcome', state: saved };
+  if (start === 'price' || start === 'property') {
+    return { view: 'wizard', state: createQuickMortgageState(start) };
+  }
+  if (start === 'reserve') {
+    return { view: 'wizard', state: { ...createInitialState(), goals: ['reserve'] } };
+  }
+  return { view: 'welcome', state: null };
+}
+
+function App({ start }: { start: string | null }) {
+  const [initial] = useState(() => initialPlan(start));
+  const [view, setView] = useState(initial.view);
+  const [state, setState] = useState(initial.state);
   const [editing, setEditing] = useState(false);
   const [sharedConflict, setSharedConflict] = useState(sharedReplacesExisting);
   const [planRevision, setPlanRevision] = useState(0);
@@ -200,7 +214,7 @@ function App() {
 
       <footer className="no-print mx-auto max-w-app px-4 pb-8 pt-4 text-center">
         <p className="text-xs text-ink-faint">
-          MámNaTo? Orientační finanční přehled. Data zůstávají ve vašem prohlížeči.
+          MámNaTo? Orientační přehled. Uložený plán je v prohlížeči. Sdílený odkaz obsahuje zadané údaje.
         </p>
       </footer>
     </div>

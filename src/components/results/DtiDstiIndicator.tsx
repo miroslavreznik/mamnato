@@ -70,8 +70,15 @@ export default function DtiDstiIndicator({ state }: Props) {
 
       <Disclosure summary="Co je závazné a co jen zvyklost" className="mt-2">
         <p className="text-xs text-ink-faint pb-1">
-        Závazný je dnes už jen limit LTV (výše hypotéky vůči ceně): max. 80 %, u žadatelů mladších 36 let 90 %. Horní limity DTI a DSTI ČNB závazně nevyžaduje; nad DTI 8 a DSTI 40 % ale doporučuje bankám zvýšenou obezřetnost.
-      </p>
+          LTV vyjadřuje poměr úvěru k hodnotě zástavy. Pro vlastní bydlení počítáme
+          se standardní hranicí 80 %, u žadatelů mladších 36 let za určitých podmínek
+          až 90 %. DTI 8 a DSTI 40 % jsou v modelu orientační hranice pro zvýšenou
+          opatrnost. Banka žádost posuzuje individuálně.{' '}
+          <a className="text-brand underline" target="_blank" rel="noreferrer"
+            href="https://www.cnb.cz/cs/financni-stabilita/makroobezretnostni-politika/stanoveni-horni-hranice-uverovych-ukazatelu/">
+            Aktuální pravidla ČNB
+          </a>
+        </p>
       </Disclosure>
     </Card>
   );
