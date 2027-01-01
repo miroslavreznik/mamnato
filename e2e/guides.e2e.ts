@@ -57,3 +57,17 @@ test('příchod z příkladu nenahradí uložený plán, sdílený odkaz má př
   await expect(page.getByText(/přehled je z odkazu od někoho jiného/i)).toBeVisible()
   expect(await page.evaluate(k => localStorage.getItem(k), key)).toBe(owned)
 })
+
+test('pozvánka na dobrovolný test nepřenáší plán ani adresu původní stránky', async ({ page }) => {
+  await page.goto('/?navrat=kontrola')
+  const stored = JSON.stringify({ ...createInitialState(), income: { person1NetMonthly: 82000 } })
+  await page.evaluate(([k, v]) => localStorage.setItem(k, v), [key, stored])
+  await page.reload()
+  const invitation = page.getByRole('link', { name: /Podívat se na test porovnání bydlení/ })
+  await expect(invitation).toHaveAttribute('href', 'https://mamnato-vyber-bydleni.miroslavreznik.chatgpt.site/')
+  await expect(invitation).toHaveAttribute('referrerpolicy', 'no-referrer')
+  await expect(invitation).toHaveAttribute('rel', 'noopener noreferrer')
+  await expect(invitation).toHaveAttribute('target', '_blank')
+  await expect(page.getByRole('button', { name: 'Pokračovat tam, kde jste skončili' })).toBeVisible()
+  expect(await page.evaluate(k => localStorage.getItem(k), key)).toBe(stored)
+})
